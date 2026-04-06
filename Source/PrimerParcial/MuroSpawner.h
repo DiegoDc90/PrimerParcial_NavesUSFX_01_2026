@@ -27,28 +27,24 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 public:
-	// --- VARIABLES DE CONFIGURACIÓN ---
-
+	
 	// Cuántos muros queremos crear
 	UPROPERTY(VisibleAnywhere, Category = "Configuracion")
 	int32 CantidadMuros;
 
-	// Radio o área donde aparecerán (puedes ajustarlo en el examen)
+	// Radio o área donde aparecerán
 	UPROPERTY(VisibleAnywhere, Category = "Configuracion")
 	float RadioSpawn;
 
-	// --- ALMACENAMIENTO ---
-
-	// El TArray que guarda los muros vivos en la escena
+	// El TArray que guarda los muros
 	UPROPERTY(VisibleAnywhere, Category = "Spawning")
 	TArray<AMuro*> MurosSpawneados;
 
-	// --- FUNCIONES LÓGICAS ---
 
-	// Función principal que hace el trabajo
+	
 	void GenerarMuros();
 
-	// Función extra por si el inge pide borrarlos todos en vivo
+	
 	void DestruirTodosLosMuros();
 };
 

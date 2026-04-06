@@ -13,6 +13,6 @@ class PRIMERPARCIAL_API AEnemigoAereo : public AEnemigo
 public:
 	AEnemigoAereo();
 
-	// POLIMORFISMO: Sobrescribimos el método Mover
+	// POLIMORFISMO
 	virtual void Mover(float DeltaTime) override;
 };

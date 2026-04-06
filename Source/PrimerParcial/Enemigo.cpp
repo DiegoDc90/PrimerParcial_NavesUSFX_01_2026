@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "Enemigo.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -8,14 +10,14 @@ AEnemigo::AEnemigo()
 	MallaEnemigo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MallaEnemigo"));
 	RootComponent = MallaEnemigo;
 
-	// Le ponemos el Donut del Inge por defecto
+	// Le ponemos una malla nave
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> MallaAsset(TEXT("StaticMesh'/Game/TwinStick/Meshes/TwinStickUFO.TwinStickUFO'"));
 	if (MallaAsset.Succeeded())
 	{
 		MallaEnemigo->SetStaticMesh(MallaAsset.Object);
 	}
 
-	// Velocidad base por defecto
+	
 	VelocidadMovimiento = 200.0f;
 }
 
@@ -35,18 +37,18 @@ void AEnemigo::Tick(float DeltaTime)
 void AEnemigo::Mover(float DeltaTime)
 {
 	// MOVIMIENTO BASE: Avanzar en línea recta en el eje X.
-	// El 'true' al final es VITAL: significa "bSweep", evita que atraviesen los muros.
+	
 	FVector Desplazamiento = FVector(VelocidadMovimiento * DeltaTime, 0.0f, 0.0f);
-	// 1. Creamos una variable para guardar los datos del choque
+	// Creamos una variable para guardar los datos del choque
 	FHitResult Hit;
 
-	// 2. Le pasamos el &Hit al final de la función
+	// Le pasamos el &Hit al final de la función
 	AddActorLocalOffset(Desplazamiento, true, &Hit);
 
-	// 3. LA MAGIA DEL REBOTE
-	if (Hit.bBlockingHit) // Si chocó contra algo sólido (muro u otra nave)
+	//  LA MAGIA DEL REBOTE
+	if (Hit.bBlockingHit) // Si chocó contra algo sólido 
 	{
-		// Invertimos la velocidad (si iba a 250, ahora va a -250)
+		// Invertimos la velocidad 
 		VelocidadMovimiento *= -1.0f;
 	}
 }

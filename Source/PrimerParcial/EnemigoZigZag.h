@@ -14,6 +14,6 @@ class PRIMERPARCIAL_API AEnemigoZigZag : public AEnemigo
 public:
 	AEnemigoZigZag();
 
-	// POLIMORFISMO: Sobrescribimos el método Mover
+	// POLIMORFISMO
 	virtual void Mover(float DeltaTime) override;
 };

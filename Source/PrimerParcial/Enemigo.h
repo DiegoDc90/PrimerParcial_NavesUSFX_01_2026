@@ -21,10 +21,10 @@ protected:
 	float VelocidadMovimiento;
 
 public:
-	// Getters y Setters para que el Inge no moleste
+	// Getters y Setters
 	float GetVelocidad() const { return VelocidadMovimiento; }
 	void SetVelocidad(float NuevaVelocidad) { VelocidadMovimiento = NuevaVelocidad; }
-	// =======================
+	
 
 protected:
 	virtual void BeginPlay() override;
@@ -32,6 +32,6 @@ protected:
 public:
 	virtual void Tick(float DeltaTime) override;
 
-	// POLIMORFISMO: Esta es la que las hijas van a cambiar
+	// POLIMORFISMO
 	virtual void Mover(float DeltaTime);
 };

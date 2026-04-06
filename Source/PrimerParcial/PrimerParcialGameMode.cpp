@@ -1,3 +1,5 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #include "PrimerParcialGameMode.h"
 // Muros
 #include "MuroGigante.h"
@@ -11,8 +13,8 @@
 
 APrimerParcialGameMode::APrimerParcialGameMode()
 {
-	CantidadMuros = 20;
-	CantidadEnemigos = 15; // Pon los que quieras
+	CantidadMuros = 30;
+	CantidadEnemigos = 15; 
 	RadioSpawn = 1500.0f;
 	OffsetZ = 250.0f;
 }
@@ -21,10 +23,10 @@ void APrimerParcialGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// 1. Primero construimos el laberinto
+	// Primero construimos lso muros
 	GenerarMuros();
 
-	// 2. Luego soltamos a los enemigos
+	//  Luego soltamos a los enemigos
 	GenerarNaves();
 }
 
@@ -91,7 +93,7 @@ void APrimerParcialGameMode::GenerarNaves()
 			Ubicacion = FVector(RandX, RandY, OffsetZ);
 			bPosicionValida = true;
 
-			// 1. Verificamos que no caiga adentro de un muro
+			// Verificamos que no caiga adentro de un muro
 			for (AMuro* MuroExistente : MurosSpawneados)
 			{
 				if (MuroExistente && FVector::Dist(Ubicacion, MuroExistente->GetActorLocation()) < 300.0f)
@@ -101,7 +103,7 @@ void APrimerParcialGameMode::GenerarNaves()
 				}
 			}
 
-			// 2. Verificamos que no caiga encima de otra nave
+			// Verificamos que no caiga encima de otra nave
 			if (bPosicionValida)
 			{
 				for (AEnemigo* EnemigoExistente : EnemigosSpawneados)
@@ -116,7 +118,7 @@ void APrimerParcialGameMode::GenerarNaves()
 			Intentos++;
 		}
 
-		// DECIDIR QUÉ TIPO DE NAVE SPAWNEAR (0 = padre ,1 = Aereo, 2 = ZigZag)
+		// (0 = padre ,1 = Aereo, 2 = ZigZag)
 		int32 Selector = FMath::RandRange(0, 2);
 		AEnemigo* NuevoEnemigo = nullptr;
 		UWorld* World = GetWorld();
@@ -129,7 +131,7 @@ void APrimerParcialGameMode::GenerarNaves()
 				NuevoEnemigo = World->SpawnActor<AEnemigoZigZag>(AEnemigoZigZag::StaticClass(), Ubicacion, FRotator::ZeroRotator);
 			else if (Selector == 0)
 				NuevoEnemigo = World->SpawnActor<AEnemigo>(AEnemigo::StaticClass(), Ubicacion, FRotator::ZeroRotator);
-			// GUARDAR EN EL TARRAY
+			
 			if (NuevoEnemigo)
 			{
 				EnemigosSpawneados.Add(NuevoEnemigo);

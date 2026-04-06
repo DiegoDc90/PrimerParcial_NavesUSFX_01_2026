@@ -22,8 +22,6 @@ protected:
 public:
 	virtual void Tick(float DeltaTime) override;
 
-	// --- VARIABLES DE CONTROL PARA EL EXAMEN ---
-
 	// Qué tan rápido sube y baja
 	UPROPERTY(VisibleAnywhere, Category = "Movimiento")
 	float VelocidadMovimiento;

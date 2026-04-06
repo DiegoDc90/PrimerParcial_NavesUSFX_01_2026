@@ -14,12 +14,12 @@ class PRIMERPARCIAL_API AMuroRotatorio : public AMuro
 {
 	GENERATED_BODY()
 public:	
-	// para el constructor, no necesitamos hacer nada especial, así que lo dejamos vacío y se usará el de la clase padre (AMuro) que ya tiene todo listo.
+	//constructor
 	AMuroRotatorio();
-
+	//polimorfsimo
 	virtual void Tick(float DeltaTime) override;
 
-	// Variable estratégica para el examen
+	//velocidad de rotacion
 	UPROPERTY(VisibleAnywhere, Category = "Comportamiento")
 	float VelocidadRotacion;
 };

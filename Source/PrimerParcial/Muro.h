@@ -24,8 +24,7 @@ protected:
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
-	// Declaramos el componente de malla estática que le dará forma al muro.
-	// Usamos "class" antes para evitar incluir la librería entera aquí (optimización)
+	
 	UPROPERTY(VisibleAnywhere, Category = "Componentes")
 	class UStaticMeshComponent* MallaMuro;
 };

@@ -15,11 +15,11 @@ class PRIMERPARCIAL_API AMuroGigante : public AMuro
 	GENERATED_BODY()
 public:
 	AMuroGigante();
-	// POLIMORFISMO: Activamos el Tick para este muro
+	// POLIMORFISMO
 	virtual void Tick(float DeltaTime) override;
 
 protected:
-	// Variables para controlar la desaparición
+	
 	float TiempoAcumulado;
 	float IntervaloDesaparicion;
 	bool bEsVisible;

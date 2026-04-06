@@ -1,12 +1,11 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "EnemigoZigZag.h"
-// Necesario para las funciones matemáticas (PingPong)
 #include "Math/UnrealMathUtility.h" 
 
 AEnemigoZigZag::AEnemigoZigZag()
 {
-	// Como pediste, este es mucho más rápido
+	
 	VelocidadMovimiento = 400.0f;
 }
 
@@ -14,21 +13,20 @@ void AEnemigoZigZag::Mover(float DeltaTime)
 {
 	float Tiempo = GetWorld()->GetTimeSeconds();
 
-	// LA FÓRMULA CORREGIDA (Onda Triangular en Unreal)
-	// Hace exactamente lo mismo: rebota linealmente de arriba hacia abajo creando picos (/\/\/\)
+	// LA FÓRMULA CORREGIDA Onda Triangular en Unreal
+	//  rebota linealmente de arriba hacia abajo creando picos
 	float MovimientoY = FMath::Abs(FMath::Fmod(Tiempo * 300.0f, 40.0f) - 20.0f) - 10.0f;
 
 	FVector Desplazamiento = FVector(VelocidadMovimiento * DeltaTime, MovimientoY, 0.0f);
-	// 1. Creamos una variable para guardar los datos del choque
+	// Creamos una variable para guardar los datos del choque
 	FHitResult Hit;
 
-	// 2. Le pasamos el &Hit al final de la función
+	//  Le pasamos el &Hit al final de la función
 	AddActorLocalOffset(Desplazamiento, true, &Hit);
 
-	// 3. LA MAGIA DEL REBOTE
+	//
 	if (Hit.bBlockingHit) // Si chocó contra algo sólido (muro u otra nave)
 	{
-		// Invertimos la velocidad (si iba a 250, ahora va a -250)
 		VelocidadMovimiento *= -1.0f;
 	}
 }

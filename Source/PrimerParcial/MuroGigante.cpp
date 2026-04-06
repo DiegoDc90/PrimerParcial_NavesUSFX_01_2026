@@ -5,13 +5,13 @@
 
 AMuroGigante::AMuroGigante()
 {
-	// ¡OJO AQUÍ! Lo cambiamos a TRUE porque ahora necesita contar el tiempo
+
 	PrimaryActorTick.bCanEverTick = true;
 
-	// Tu lógica de escala intacta
+	
 	SetActorScale3D(FVector(7.5f, 0.5f, 3.0f));
 
-	// Tu lógica de material intacta
+	
 	static ConstructorHelpers::FObjectFinder<UMaterialInterface> MaterialGigante(TEXT("MaterialInstanceConstant'/Game/TwinStick/Meshes/RedMaterial.RedMaterial'"));
 
 	if (MaterialGigante.Succeeded())
@@ -29,10 +29,10 @@ void AMuroGigante::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	// 1. Sumamos el tiempo
+	//  Sumamos el tiempo
 	TiempoAcumulado += DeltaTime;
 
-	// 2. Si pasaron los 3 segundos...
+	//  Si pasaron los 3 segundos
 	if (TiempoAcumulado >= IntervaloDesaparicion)
 	{
 		// Reiniciamos el reloj
@@ -41,10 +41,10 @@ void AMuroGigante::Tick(float DeltaTime)
 		// Invertimos el estado (Si era true pasa a false, y viceversa)
 		bEsVisible = !bEsVisible;
 
-		// 3. LA MAGIA: Ocultamos la malla
+		// Ocultamos la malla
 		SetActorHiddenInGame(!bEsVisible);
 
-		// 4. LA MAGIA 2: Desactivamos/Activamos colisiones para que las naves pasen
+		//Desactivamos/Activamos colisiones para que las naves pasen
 		SetActorEnableCollision(bEsVisible);
 	}
 }

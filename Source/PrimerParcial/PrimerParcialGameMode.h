@@ -1,9 +1,11 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "Muro.h"
-#include "Enemigo.h" // Necesario para que el GameMode conozca a la clase padre Enemigo
+#include "Enemigo.h" // Necesario para que el GameMode conozca a la clase padre
 #include "PrimerParcialGameMode.generated.h"
 
 UCLASS(MinimalAPI)
@@ -18,9 +20,9 @@ protected:
 	virtual void BeginPlay() override;
 
 public:
-	// ==========================================
-	// CONFIGURACIÓN DE SPWANING
-	// ==========================================
+	
+	//  SPWANING
+	
 	UPROPERTY(VisibleAnywhere, Category = "Configuracion Muros")
 	int32 CantidadMuros;
 
@@ -33,19 +35,17 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Configuracion Spawner")
 	float OffsetZ;
 
-	// ==========================================
-	// CONTENEDORES (Requisito del Examen)
-	// ==========================================
+	// CONTENEDORES 
 	UPROPERTY(VisibleAnywhere, Category = "Spawning")
 	TArray<AMuro*> MurosSpawneados;
 
 	UPROPERTY(VisibleAnywhere, Category = "Spawning")
 	TArray<AEnemigo*> EnemigosSpawneados;
 
-	// ==========================================
-	// FUNCIONES LÓGICAS
-	// ==========================================
+
+	// FUNCIONES 
+	
 	void GenerarMuros();
-	void GenerarNaves(); // NUEVA FUNCION
+	void GenerarNaves();
 	void DestruirTodosLosMuros();
 };

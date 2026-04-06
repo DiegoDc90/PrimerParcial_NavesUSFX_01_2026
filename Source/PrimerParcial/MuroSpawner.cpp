@@ -15,7 +15,7 @@ AMuroSpawner::AMuroSpawner()
 	// El Spawner no necesita moverse, así que desactivamos el Tick para ahorrar recursos
 	PrimaryActorTick.bCanEverTick = false;
 
-	// Valores por defecto
+	
 	CantidadMuros = 60;
 	RadioSpawn = 1800.0f;
 }
@@ -24,7 +24,7 @@ void AMuroSpawner::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// DISPARO AUTOMÁTICO: Apenas inicia el juego, creamos los muros
+	//  Apenas inicia el juego, creamos los muros
 	GenerarMuros();
 }
 
@@ -32,7 +32,6 @@ void AMuroSpawner::GenerarMuros()
 {
 	for (int32 i = 0; i < CantidadMuros; i++)
 	{
-		// 1. CALCULAR POSICIÓN ALEATORIA
 		// Generamos X e Y al azar dentro del radio establecido
 		
 		FRotator Rotacion = FRotator::ZeroRotator;
@@ -40,7 +39,7 @@ void AMuroSpawner::GenerarMuros()
 		FVector Ubicacion;
 		bool bPosicionValida = false;
 		int32 Intentos = 0; // Para evitar bucles infinitos
-		// 1. BUSCAR UNA POSICIÓN LIBRE
+		//  BUSCAR UNA POSICIÓN LIBRE
 		// Intentará buscar una posición hasta 15 veces por cada muro
 		while (!bPosicionValida && Intentos < 15)
 		{
@@ -64,8 +63,8 @@ void AMuroSpawner::GenerarMuros()
 			Intentos++;
 		}
 		
-		// 2. DECIDIR QUÉ TIPO DE MURO SPAWNEAR
-		int32 Selector = FMath::RandRange(1, 3); // 0 a 3 para incluir al padre y las 3 hijas
+		// DECIDIR QUÉ TIPO DE MURO SPAWNEAR
+		int32 Selector = FMath::RandRange(1, 3); //para incluir al padre y las 3 hijas
 
 		AMuro* NuevoMuro = nullptr;
 		UWorld* World = GetWorld();
@@ -81,7 +80,7 @@ void AMuroSpawner::GenerarMuros()
 			else if (Selector == 3)
 				NuevoMuro = World->SpawnActor<AMuroMovil>(AMuroMovil::StaticClass(), Ubicacion, Rotacion);
 
-			// 3. GUARDAR EN EL TARRAY
+			// GUARDAR EN EL TARRAY
 			if (NuevoMuro)
 			{
 				MurosSpawneados.Add(NuevoMuro);
@@ -92,7 +91,7 @@ void AMuroSpawner::GenerarMuros()
 
 void AMuroSpawner::DestruirTodosLosMuros()
 {
-	// Recorremos el arreglo de atrás hacia adelante (Seguridad en C++)
+	// Recorremos el arreglo de atrás hacia adelante 
 	for (int32 i = MurosSpawneados.Num() - 1; i >= 0; i--)
 	{
 		if (MurosSpawneados[i])
